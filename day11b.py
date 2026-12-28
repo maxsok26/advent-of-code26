@@ -85,13 +85,14 @@ for line in reversed(lines):
         assert tokens[0] == "acc", f"Unexpected line format: {line}"
         instructions.append(prepare_expression(tokens[1]))
 
-for instruction in instructions:
+for i,instruction in enumerate(instructions):
     new_acc = set()
     while acc:
         y = acc.pop()
         x = invert_expression(instruction, y)
         new_acc.update(x)
     acc = new_acc
+    print(f"Updated acc after instruction {i}: {len(acc)}")
 
 print(len(acc))
 
